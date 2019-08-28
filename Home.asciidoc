@@ -1,0 +1,39 @@
+Welcome to the FFilm-FFilm wiki!
+
+[https://openscript.ch/2016/03/videodateien-mit-ffmpeg-zusammenfügen/]
+https://openscript.ch/2016/03/videodateien-mit-ffmpeg-zusammenfügen/
+
+  > ffmpeg -i "concat:teil1.mp4|teil2.mp4|teil3.mp4" -c:v copy -c:a copy -c:s copy -f mp4 -y ausgabe.mp4
+
+[https://carstens.space/mit-ffmpeg-mehrere-dateien-zusammenfuehren/]
+https://carstens.space/mit-ffmpeg-mehrere-dateien-zusammenfuehren/
+
+  > ffmpeg -safe 0 -f concat -i <(printf "file '$PWD/%s'\n" *.mp4) -c copy -y ausgabe.mp4
+
+[https://petoria.de/mehrere-videos-zusammenfuegen-ohne-sie-neu-zu-kodieren/]
+https://petoria.de/mehrere-videos-zusammenfuegen-ohne-sie-neu-zu-kodieren/
+
+  > ffmpeg -f concat -i filmteile.txt -c:v copy -c:a copy -c:s copy -f mp4 -y ausgabe.mp4
+
+Es müssen alle zu verbindenden Filme genau den gleichen Aufbau haben.
+Das heißt, um sicher zu gehen, sollten alle Teile mit genau den gleichen Parametern transkodiert worden sein.
+
+Auch die Reihenfolge der einzelnen Spuren müssen in allen Teilen identisch sein.
+Es darf also nicht die Audio-Spur in einem Teil die ID "0" und in dem anderen Teil die ID "1" haben.
+Und auch müssen in allen oder in keinem eine Untertitel-Spur vorhanden sein.
+
+...sie müssen wirklich alle absolut gleich aufgebaut sein!
+
+Als erstes müssen wir eine Liste mit allen Filmteilen im richtigen Format anlegen:
+----
+> echo "file 'teil1.mp4'" > filmteile.txt
+> echo "file 'teil2.mp4'" >> filmteile.txt
+> echo "file 'teil3.mp4'" >> filmteile.txt
+----
+
+
+jetzt können alle Teile verbunden werden:
+----
+> ffmpeg -f concat -i filmteile.txt -c:v copy -c:a copy -c:s copy -f mp4 -y kompletterfilm.mp4
+----
+
